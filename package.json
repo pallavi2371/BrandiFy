@@ -1,0 +1,94 @@
+{
+  "name": "dva-uxp-starter",
+  "version": "1.0.0",
+  "private": false,
+  "homepage": "./",
+  "dependencies": {
+    "@adobe/uxp-optimized": "^2.0.3",
+    "@dva/dva-components": "^1.2.5-main-dc3ae9991a7db8fc9139c35bf4732155c350847a",
+    "@dva/dva-js-common": "2.0.1-main-1ceec7b689352f46f08db503b6e7d27f2f327cd5",
+    "@dva/dva-js-ui": "1.0.1-main-59203765d0423956a12e8180784c0da844e999d4",
+    "@dva/types": "^1.16.8-main-71352eb73edebcaf13493d5d69fd479115c528e7",
+    "@reduxjs/toolkit": "^1.9.2",
+    "@spectrum-css/vars": "^9.0.8",
+    "@testing-library/react": "^14.0.0",
+    "@torq-native/react-spectrum": "2.55.34",
+    "immer": "^10.0.3",
+    "jszip": "^3.10.1",
+    "lodash": "^4.17.21",
+    "node-polyfill-webpack-plugin": "^2.0.1",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "react-redux": "8.1.3",
+    "react-scripts": "5.0.1",
+    "redux": "^4.2.0",
+    "redux-logger": "^3.0.6",
+    "redux-observable": "^2.0.0",
+    "regenerator-runtime": "^0.14.0",
+    "rxjs": "^7.8.0"
+  },
+  "scripts": {
+    "artifactory": "node scripts/artifactory.js",
+    "syncbin": "node scripts/artifactory_downloader.js artifactory_binaries.json",
+    "start": "react-app-rewired start",
+    "postinstall": "yarn run syncbin",
+    "build": "react-app-rewired build",
+    "pretest": "yarn format:check",
+    "test": "react-app-rewired test --env=jsdom",
+    "hot": "node scripts/hot.js",
+    "watch": "node scripts/watch.js",
+    "format": "prettier --write --cache \"{src,test}/**/*.{js,jsx,tsx,ts,css}\"",
+    "format:check": "prettier --check --cache \"{src,test}/**/*.{js,jsx,tsx,ts,css}\"",
+    "lint": "eslint src/**/*.js src/**/*.ts src/**/*.tsx",
+    "prepare": "cd .. && husky install",
+    "postbuild": "node scripts/semver.js"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": [
+    ">0.2%",
+    "not dead",
+    "not ie <= 11",
+    "not op_mini all"
+  ],
+  "devDependencies": {
+    "@babel/core": "7.23.2",
+    "@babel/plugin-proposal-private-property-in-object": "^7.20.12",
+    "@babel/plugin-syntax-flow": "^7.18.6",
+    "@babel/plugin-transform-react-jsx": "^7.20.13",
+    "@types/jest": "^27.4.0",
+    "@types/node": "^18.11.19",
+    "@types/react": "^18.0.37",
+    "@types/react-dom": "^18.0.11",
+    "@types/testing-library__jest-dom": "^5.14.5",
+    "autoprefixer": "^10.4.13",
+    "babel-jest": "^29.4.1",
+    "enzyme": "^3.11.0",
+    "eslint": "^8.33.0",
+    "eslint-config-react-app": "^7.0.1",
+    "eslint-plugin-react": "^7.32.2",
+    "got": "^11.8.2",
+    "husky": "^8.0.3",
+    "jest-fetch-mock": "^3.0.3",
+    "jest-junit": "^16.0.0",
+    "postcss": "^8.4.21",
+    "prettier": "2.8.3",
+    "prettier-plugin-organize-imports": "3.2.2",
+    "pretty": "^2.0.0",
+    "pretty-quick": "^3.1.2",
+    "react-app-rewired": "^2.2.1",
+    "react-test-renderer": "18.2.0",
+    "redux-mock-store": "^1.5.4",
+    "typescript": "^5.2.2"
+  },
+  "files": [
+    "build"
+  ],
+  "publishConfig": {
+    "registry": "https://artifactory.corp.adobe.com/artifactory/api/npm/npm-dva-extension-development-release/"
+  }
+}
