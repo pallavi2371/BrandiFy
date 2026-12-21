@@ -1,0 +1,404 @@
+import Button from "@torq-native/react-spectrum/Button";
+import React, { useState } from "react";
+import "./Homepage.css";
+import Wait from "@torq-native/react-spectrum/Wait";
+import Well from "@torq-native/react-spectrum/Well";
+import event from "react-dom/test-utils";
+import { types } from "util";
+
+
+const fs = require('fs');
+
+// Formating the script
+async function processScript(response) {
+    // Sort the words based on offset
+    const sorted_words = response.words.sort((a, b) => a.offset - b.offset);
+
+    // Creating Script
+    let last_speaker = null;
+    let current_script = {};
+    const Script = [];
+    for (const word of sorted_words) {
+        if (last_speaker === null || last_speaker !== word.speaker) {
+            if (Object.keys(current_script).length !== 0) {
+                Script.push(current_script);
+            }
+            last_speaker = word.speaker;
+            current_script = {};
+            current_script[last_speaker] = '';
+        } else {
+            current_script[last_speaker] += word.text + ' ';
+        }
+    }
+    if (Object.keys(current_script).length !== 0) {
+        Script.push(current_script);
+    }
+
+    return Script
+}
+
+// Get the script from the response in proper format
+async function getScript(script) {
+    let convo = "";
+    for (let dict of script) {
+        for (let [speaker, text] of Object.entries(dict)) {
+            convo += `${speaker}: ${text}\r`;
+        }
+    }
+    console.log(convo)
+    return convo;
+}
+
+// Functions to Process File using dva voice to text API
+async function createTranscription(fileName,filePath) {
+
+    // const filePath = '/Users/rhythmj/Documents/AVTID/speech_to_text_demo/keys/Interview1.mp3';
+    // const fileName = 'Interview1.mp3';
+    const BEARER = "eyJhbGciOiJSUzI1NiIsIng1dSI6Imltc19uYTEtc3RnMS1rZXktYXQtMS5jZXIiLCJraWQiOiJpbXNfbmExLXN0ZzEta2V5LWF0LTEiLCJpdHQiOiJhdCJ9.eyJpZCI6IjE3MTQ5NDExMzAzNDRfNjk5NGU3YzUtNDM1Ny00ZDM4LWIzNjEtN2VjOGYxMjM5M2ZmX3ZhNmMyIiwidHlwZSI6ImFjY2Vzc190b2tlbiIsImNsaWVudF9pZCI6InN0YWdlX2Fkb2JlX2lvIiwidXNlcl9pZCI6Ijk5Q0YxOUEyNjQ2NTE3MEYwQTQ5NDExMUBjNjJmMjRjYzViNWI3ZTBlMGE0OTQwMDQiLCJhcyI6Imltcy1uYTEtc3RnMSIsImFhX2lkIjoiOTlDRjE5QTI2NDY1MTcwRjBBNDk0MTExQGM2MmYyNGNjNWI1YjdlMGUwYTQ5NDAwNCIsImN0cCI6MCwiZmciOiJZTlFMQVRDTjdaMjdBNERaM0daTUEySUFTST09PT09PSIsInNpZCI6IjE3MTI5MTA5MjI2NzNfYjEzZTY4OTEtNWI0Mi00YjM5LWE2NjEtZDE4MTFkNGNmODFhX3ZhNmMyIiwibW9pIjoiMzgzOGQ1NWUiLCJwYmEiOiJNZWRTZWNOb0VWLExvd1NlYyIsImV4cGlyZXNfaW4iOiI4NjQwMDAwMCIsInNjb3BlIjoiQWRvYmVJRCxvcGVuaWQsdW5pZmllZF9kZXZfcG9ydGFsLHJlYWRfb3JnYW5pemF0aW9ucyxhZGRpdGlvbmFsX2luZm8ucHJvamVjdGVkUHJvZHVjdENvbnRleHQsYWRkaXRpb25hbF9pbmZvLnJvbGVzLGduYXYscmVhZF9wYy5kbWFfYnVsbHNleWUsY3JlYXRpdmVfc2RrLGFkb2JlaW9fYXBpLHNlcnZpY2VfcHJpbmNpcGFscy5yZWFkLHNlcnZpY2VfcHJpbmNpcGFscy53cml0ZSxyZWFkX2NsaWVudF9zZWNyZXQiLCJjcmVhdGVkX2F0IjoiMTcxNDk0MTEzMDM0NCJ9.EitmH_R6khKYfUByKEeASpXjGYZqWEC7ZeLKCd9hMWV2KJNpLyGKKT4M9y_bv19n1Pv1YIeppYOX6fRq_4j01UAx96mBd8Rs9kK3jyMkaJuit0OCM3ru9wYP2NfeQMkFG6vBgbOo2wbgw0j2ZwcFl12LSr_QOMNyDcSGyd6Uk9RYOo7jDVvOQEt8W5-Y2XnymTJheZU35AGWFWjIJBfLn5JtXiWw2kS3gpr7c_lnkqSqP_5klo3fX5TLsxzJ_G5pgcF4NOaylztZNzWF4ee_ijdmhxSi-qJX2_wdPsrWUUHET3dAZINernPpyYjPYIiNeZF7K3GtTRZiQ5fQgGn0qw";
+    const headers = {
+        'Authorization': `Bearer ${BEARER}`,
+        'X-Api-Key': 'InDesignVoiceAPIClientID'
+    };
+
+    const BASE_URL = 'https://adobe-voice-stage-va7.adobe.io/api/v1/transcriptions';
+    var returnResult = {
+        status: true,
+        result: undefined
+    };
+    // Read the file asynchronously
+    const fileData = fs.readFileSync(filePath, { flag: 'r' });
+    const fileBlob = new Blob([fileData], { type: 'application/octet-stream' });
+
+    const formData = new FormData();
+
+
+    // Append the file Blob to FormData
+    formData.append('data', fileBlob, fileName);
+
+    // == DVA Voice API requires properties to be passed as a Blob or .json file.
+    const properties = new Blob([
+        new TextEncoder().encode(JSON.stringify({
+            "backend": "v2",
+            "diarisation": "speaker",
+            "language": "en-US",
+        }))
+    ], { type: 'application/json' })
+
+    formData.append('properties', properties)
+
+    console.log("Creating Transciption...")
+    var location = '';
+    var statusCode = -1
+    var response = null;
+
+    try {
+        response = await fetch(BASE_URL, { method: 'POST', headers: headers, body: formData });
+        location = response.headers.get('Location');
+        console.log("Status Code: ", response.status);
+        statusCode = response.status;
+        // console.log(response);
+        // console.log(response.headers);
+        // // console.log(await response.text());
+        console.log('Location:', location);
+    }
+    catch (error) {
+        console.error(error);
+        returnResult.status = false;
+    }
+
+    if (statusCode !== 201) {
+        console.log('Error creating transcription');
+        return;
+    }
+
+    console.log('Transcription Created!\n')
+    var location = "https://adobe-voice-stage-va7.adobe.io/api/v1/transcriptions/cac03594-7301-4522-9206-ae7963ca868e"
+    const wait_url = location + "/waitFor/completed";
+    console.log('Waiting for the transcription to complete...\n');
+    while (true) {
+        try {
+            response = await fetch(wait_url, { headers: headers });
+            console.log("Status Code: ", response.status);
+            // await new Promise(resolve => setTimeout(resolve, 5000)); // Wait for 3 seconds
+            if (response.status === 200) {
+                break;
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
+    console.log('Transcription Completed!\n');
+    console.log('Fetching the script...\n');
+    const scriptsUrl = location + "/scripts/JSON";
+    const scriptsResponse = await fetch(scriptsUrl, { headers: headers });
+    console.log("Status Code: ", scriptsResponse.status);
+    const response_data = await scriptsResponse.json();
+    var script = await processScript(response_data);
+
+    returnResult.result = script;
+    // console.log(returnResult)
+    return returnResult;
+}
+
+// Firefall Token Generation
+async function GenerateAccessToken() {
+    let returnResult = {
+        status: true,
+        result: undefined
+    };
+    let formData = new FormData();
+    formData.append("grant_type", "authorization_code");
+    formData.append("client_id", "IDCloudService2");
+    formData.append("client_secret", "2af1e221-dddc-4864-b1d8-4cd8ee51f4d7");
+    formData.append("code", "eyJhbGciOiJSUzI1NiIsIng1dSI6Imltc19uYTEtc3RnMS1rZXktcGFjLTEuY2VyIiwia2lkIjoiaW1zX25hMS1zdGcxLWtleS1wYWMtMSIsIml0dCI6InBhYyJ9.eyJpZCI6IklEQ2xvdWRTZXJ2aWNlMl9zdGcyIiwidHlwZSI6ImF1dGhvcml6YXRpb25fY29kZSIsImNsaWVudF9pZCI6IklEQ2xvdWRTZXJ2aWNlMiIsInVzZXJfaWQiOiJJRENsb3VkU2VydmljZTJAQWRvYmVJRCIsImFzIjoiaW1zLW5hMS1zdGcxIiwib3RvIjpmYWxzZSwiY3JlYXRlZF9hdCI6IjE2NzI4MDg1MDkyNjciLCJzY29wZSI6InN5c3RlbSxvcGVuaWQsYWRtaW5fbWFuYWdlX3dvcmtmbG93cyxpbmRlc2lnbl9zZXJ2aWNlcyJ9.n_ip-dvIO_Y070EpRZl_usC733fxHWYBjnDuwnH_tGeEH31MM_2ulQZSFYUYe9WU5DdTZjf4zxJ5ccK4pUWRqARXemNaN1DSfwCOsf1vFeDWHW0VMD1nQ0ZHtqufFXHXZ_n0jwOxoQJ7RIDbmZjzSXsVjSwUVvKxAsuspM2Du-TH5bnkJPHkaZS4dS_kk08D4pgCcXYWzk7Ya5kiXbG8tuh0XeV3S7T0WDbxqH5Yfzdd9znQLb8TWKPWC46nKBz15KGJuQDUfCWNHpqJ5Cs20fm_zr2cNzwhW-nu9Q78ZWqUsfewH9qWZBnarg0ABeQLt53YOOdC4_tY_PgbT861Dw");
+    const data = formData; // new URLSearchParams();
+    // for (const pair of formData.entries()) {
+    //     data.append(pair[0], pair[1]);
+    // }
+
+    const options = {
+        method: "POST",
+        headers: {
+            // "Content-Type": "multipart/form-data",
+        },
+        body: data
+    };
+    // call API
+    try {
+        console.log('GenerateAccessToken processing');
+        const endPoint = "https://ims-na1-stg1.adobelogin.com/ims/token/v1";
+        const response = await fetch(endPoint, options);
+        console.log('GenerateAccessToken api call done');
+        console.log('CallFireFall response', response)
+        const responseJson = await response.json();
+        console.log('CallFireFall responseJson', responseJson);
+        returnResult.result = responseJson.access_token;
+    } catch (e) {
+        console.log('GenerateAccessToken error', e);
+        returnResult.status = false;
+        returnResult.result = e;
+    }
+    return returnResult;
+}
+
+// Calling FireFall API
+async function CallFireFall(token, body) {
+    const options = {
+        method: "POST",
+        headers: {
+            "x-api-key": "IDCloudService2", //"indesign_firefall",
+            "x-gw-ims-org-id": "IDCloudServices_CXP", //"indesign_firefall@AdobeID",
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+        },
+        body,
+        // timeout: 6000,
+    };
+    // call API
+    let returnResult = {
+        status: true, // true for success, false for failure
+        result: undefined
+    };
+
+    try {
+        console.log("CallFireFall processing");
+        const endPoint = "https://firefall-stage.adobe.io/v1/completions";
+        console.time("add");
+        const response = await fetch(endPoint, options);
+        console.timeEnd("add");
+        console.log('CallFireFall response', response)
+        const responseJson = await response.json();
+        console.log('CallFireFall responseJson', responseJson)
+        let generatedText = responseJson.generations[0][0].text;
+        console.log('CallFireFall response-text', generatedText);
+        returnResult.result = generatedText;
+    } catch (e) {
+        console.log('CallFireFall error', e);
+        returnResult.status = false;
+        returnResult.result = e;
+    }
+    return returnResult;
+}
+
+// Generate Proper firefall input Parameters (body)
+async function GenerateText(token, prompt, model = "gpt-35-turbo") {
+    // console.log(prompt)
+    if (!prompt) {
+        alert("GenerateText - Blank text");
+        return {
+            status: false,
+            result: " input prompt is blank"
+        };
+    }
+    const tokenNum = prompt.split(' ').length * 3;
+    if (tokenNum > 4000) {
+        model = 'gpt-4-32k';
+    }
+    const remainingTokenNum = 2000;
+
+    const LLM_TYPE = {
+        'text-davinci-003': 'azure_openai',
+        'gpt-35-turbo': 'azure_chat_openai',
+        'gpt-4': 'azure_chat_openai',
+        'gpt-4-32k': 'azure_chat_openai'
+    };
+
+    const body = {
+        dialogue: { "question": prompt },
+        llm_metadata: {
+            model_name: model,
+            llm_type: LLM_TYPE[model],
+            temperature: 0,
+            max_tokens: remainingTokenNum,
+            top_p: 1,
+            frequency_penalty: 0,
+            presence_penalty: 0,
+            n: 1,
+            stop: ["\t"]
+        }
+    };
+
+    return await CallFireFall(token, JSON.stringify(body));
+}
+
+// Generate Questions and Answers
+async function GenerateQA(token, text) {
+
+    console.log("Calling GenerateQAPrompt...");
+    var prompt = "Extract Questions and Answers from a given text in Json format with keys 'Questions' and 'Answers"
+    var processed_prompt = prompt + " : " + text;
+
+    let gptResult = await GenerateText(token, processed_prompt)
+
+    return {
+        status: true,
+        result: gptResult.result
+    };
+}
+
+async function main(fileName,filePath) {
+    var scriptResult = await createTranscription(fileName,filePath);
+    if (!scriptResult.status) {
+        console.log('Error creating transcription');
+        return;
+    }
+
+    var script = scriptResult.result;
+    var convo = await getScript(script);
+    let tokenResult = await GenerateAccessToken();
+    console.log(tokenResult);
+
+    if (!tokenResult.status) {
+        alert("Failed to generate access token");
+        return;
+    }
+
+    var ans = await GenerateQA(tokenResult.result, convo);
+    var res = ans.result;
+    console.log(typeof (res));
+}
+
+function getAudioFileFilter() {
+    var sep = File.fs;
+    if (sep == "Windows") {
+        return "Audio Files: *.wav; *.mp3; *.ogg; *.flac; *.aac";
+    } else {
+        return "Audio Files: *.wav, *.mp3, *.ogg, *.flac, *.aac";
+    }
+}
+
+
+export default function Homepage() {
+
+    const [selectedFileName, setSelectedFileName] = useState('');
+    const [selectedFilePath, setSelectedFilePath] = useState('');
+    const [temp, setTemp] = useState(null);
+    const [loading, setLoading] = useState(false); // Add loading state
+
+    /*
+    <input
+                    type="file"
+                    id="fileInput"
+                    accept="audio/*,video/*"
+                    style={{ display: 'none' }}
+                    onChange={handleFileChange}
+                />
+    */
+
+    const handleSubmit = async (e) => {
+        setLoading(true); // Set loading state to true
+        try {
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            console.log('Processing file:', selectedFileName);
+            console.log("****** Calling Main ******")
+            await main();
+            console.log("****** Main Done!!! ******")
+
+
+        } catch (error) {
+            console.error('Error processing file:', error);
+        }
+        setLoading(false); // Set loading state back to false after processing
+    };
+
+
+    const handleFile = async (e) => {
+        try {
+
+            // Define the file type filters
+            const filters = ['wav', 'mp4', 'mp3', 'vtt'];
+
+            const uxpfs = require('uxp').storage;
+            const ufs = uxpfs.localFileSystem;
+
+
+            const file = await ufs.getFileForOpening({ types: filters })
+
+            if (!file) {
+                // no file selected
+                alert("No file selected");
+                return;
+            }
+            // Use the 'name' property to get the file name
+            const fileName = file.name;
+            const filePath = file.nativePath;
+
+
+            // Set the selected filename in state
+            setSelectedFileName(fileName + " " + filePath);
+            setSelectedFilePath(filePath);
+
+        }
+        catch (error) {
+            console.error('Error selecting file:', error);
+        }
+
+    }
+
+    const createDocument = () => {
+        let { app } = require('uxp').InDesign;
+        const doc = app.activeDocument;
+        var page = doc.pages[0]; // You can change the page index if needed
+        var textFrame = page.textFrames.add();
+    }
+
+    // Event handler for button click to run the script
+
+
+    return (
+        <div className="homepage-wrapper">
+            <h2 className="homepage-heading">Interview Publisher</h2>
+
+            <div className="homepage-wrapper-button">
+                <p>Select Audio or Video Files to be Transcribed.</p>
+                <Button className="selectButton" variant="" onClick={handleFile}>Select File</Button>
+                {selectedFileName.length > 0 && (<div><p>Selected File: {selectedFileName} {typeof (selectedFile)}</p></div>)}
+                {!loading && <Button className="selectButton"
+                    variant="" onClick={handleSubmit}>Submit</Button>}
+                {loading && <Wait />} {/* Show Wait component if loading state is true */}
+                <p>{temp}</p>
+            </div>
+        </div >
+    );
+}

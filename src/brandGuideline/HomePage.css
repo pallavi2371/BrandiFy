@@ -1,0 +1,161 @@
+.homepage-wrapper{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: auto;
+    height: auto;
+    padding: 10px;
+    margin: 10px;
+    margin-left: 20px;
+}
+.homepage-heading{
+    margin: 10px;
+    text-align: center;
+    padding-left:6px;
+    color:white;
+}
+.homepage-wrapper-button{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: auto;
+    height: auto;
+    padding: 10px;
+    border: 1px solid rgb(90, 89, 89);
+    border-radius: 5px;
+    background-color: rgb(44, 44, 44);
+}
+.broderButton{
+    background-color: rgb(60, 57, 57);
+    color: white;
+    align-items: center;
+    text-align: center;
+    text-decoration-thickness: 2px;
+    width: 200px;
+    height: 50px;
+    margin: 5px;
+    padding-top: 8px;
+}
+.broderButton:hover{
+    background-color: rgb(90, 89, 89);
+    color: white;
+    align-items: center;
+    text-align: center;
+    width: 200px;
+    height: 50px;
+    margin: 5px;
+    padding-top: 8px;
+}
+.brand{
+    display: inline-block;
+    align-items: right;
+}
+.brandScore{
+    display: inline-block;
+    padding:5px;
+    height:50px;
+    width: 55px;
+    border:7px solid green;
+    border-radius: 50%;
+    text-align: center;
+}
+.selectButton{
+    color: rgb(43, 103, 245);
+    margin: 10px;
+    width: 100px;
+    padding:5px;
+}
+
+.selectButton:hover{
+    color: rgb(11, 70, 207);
+    width: 100px;
+}
+
+.dropdown{
+    margin: 10px;
+    padding: 5px;
+    width: 300px;
+    height: 40px;
+    background-color: rgb(60, 57, 57);
+    color: white;
+}
+.dropdown-button{
+    display: inline-block;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration-color: black;
+}
+.dropdown:hover{
+    background-color: rgb(90, 89, 89);
+    color: white;
+}
+.dropdown:onclick{
+    width: 600px;
+}
+.separate-yellow-brand-score{
+    display: inline-block;
+    background-color: rgb(217, 217, 13);
+    text-align: center;
+    color: black;
+    width: 35px;
+    height: 25px;
+    margin: 3px;
+}
+.separate-red-brand-score{
+    display: inline-block;
+    background-color: red;
+    text-align: center;
+    width: 35px;
+    height: 25px;
+    margin: 3px;
+}
+.separate-green-brand-score{
+    display: inline-block;
+    background-color: green;
+    text-align: center;
+    width: 39px;
+    height: 25px;
+    margin: 3px;
+}
+.dropDown-menu{
+    display: inline-block;
+    width: 300px;
+    height: 40px;
+    /* background-color: rgb(89, 87, 87); */
+    /* padding-bottom: 2px; */
+}
+.checker{
+    display: inline-block;
+}
+.checker:hover{
+    display: inline-block;
+    color: white;
+    text-decoration: underline;
+}
+.autocorrect{
+    display: inline-block;
+    height:23px;
+    text-align: center;
+    margin-right: 10px;
+    padding-bottom: 10px;
+    background-color: green;
+    border: 2px solid green;
+    color: white;
+}
+.autocorrect:hover{
+    display: inline-block;
+    margin-right: 10px;
+    height:23px;
+    text-align: center;
+    padding-bottom: 10px;
+    background-color: rgb(101, 172, 101);
+    color: white;
+}
+
+.wrong{
+    margin-left: 20px;
+    display: inline-block;
+    margin:5px;
+    color: red;
+}

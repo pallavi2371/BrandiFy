@@ -1,0 +1,9 @@
+.outerBackground {
+  border-width: 2px;
+  border-color: teal;
+}
+
+.innerBackground {
+  color: black;
+  background-color: white;
+}

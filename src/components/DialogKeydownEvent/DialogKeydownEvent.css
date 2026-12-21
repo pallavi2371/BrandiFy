@@ -1,0 +1,17 @@
+.testDialog {
+  width: 480px;
+  height: 346px;
+  padding: 40px;
+}
+
+.buttonGroup {
+  margin-top: 18px;
+  padding-bottom: 10px;
+  display: flex;
+  flex-direction: row-reverse;
+  background-color: var(--spectrum-global-color-gray-100);
+}
+
+.buttonRight {
+  padding-left: 22px;
+}

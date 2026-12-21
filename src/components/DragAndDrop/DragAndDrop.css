@@ -1,0 +1,14 @@
+.draggeableWithBackground {
+  background-color: black;
+  color: red;
+  width: 200px;
+  height: 100px;
+}
+
+.dropZone {
+  border-color: white;
+  border-width: 1px;
+  border-style: solid;
+  width: 200px;
+  height: 100px;
+}

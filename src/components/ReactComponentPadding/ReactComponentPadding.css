@@ -1,0 +1,12 @@
+.react-component-padding {
+  border: 1px dashed green;
+  padding: 100px;
+}
+.react-component-padding-top {
+  border: 1px dashed green;
+  padding-top: 100px;
+}
+.react-component-padding-right {
+  border: 1px dashed green;
+  padding-right: 100px;
+}

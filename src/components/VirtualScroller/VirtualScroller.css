@@ -1,0 +1,31 @@
+.scrollerParent {
+  width: 40em;
+  height: 80vh;
+  margin-top: 1em;
+  margin-left: 1em;
+  margin-right: 1em;
+  margin-bottom: 1em;
+  display: flex;
+  flex: 1 1;
+}
+
+.segment {
+  display: flex;
+  flex-direction: row;
+}
+
+.segment-index {
+  width: 1em;
+  height: 4em;
+  color: yellowgreen;
+  border-style: solid;
+  border-color: pink;
+}
+
+.segment-body {
+  width: 15em;
+  height: 7em;
+  color: green;
+  border-style: solid;
+  border-color: red;
+}

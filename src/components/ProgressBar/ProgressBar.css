@@ -1,0 +1,24 @@
+.example-progress {
+  padding-top: 139px;
+  padding-left: 104px;
+  padding-right: 196px;
+  padding-bottom: 301px;
+  max-width: 808px;
+}
+
+.button-bar {
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.button-padding {
+  margin-top: 35px;
+}
+
+.spectrum-BarLoader {
+  width: 100% !important;
+}
+
+.spectrum-BarLoader-track {
+  width: 100% !important;
+}

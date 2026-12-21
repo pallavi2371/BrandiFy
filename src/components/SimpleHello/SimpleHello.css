@@ -1,0 +1,30 @@
+.main {
+  margin-top: 1em;
+  margin-left: 1em;
+  margin-right: 1em;
+  margin-bottom: 1em;
+}
+
+.solid-color-background {
+  height: 2em;
+  width: 10em;
+  background-color: orange;
+}
+
+.gradient-background {
+  height: 2em;
+  width: 10em;
+  background-color: red;
+  background-image: repeating-linear-gradient(
+    60deg,
+    #1473e6,
+    #1473e6 0.25em,
+    transparent 0.25em,
+    transparent 0.5em
+  );
+}
+
+.flex {
+  display: flex;
+  flex-direction: row;
+}

@@ -1,0 +1,4 @@
+/* reduce height of Select controls, so that all options are visible on small screens */
+.select-menuClassName {
+  max-height: 10em;
+}
