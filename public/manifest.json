@@ -1,0 +1,96 @@
+{
+  "short_name": "DVAUXP",
+  "id": "dva.uxp.starter",
+  "version": "1.0",
+  "manifestVersion": 5,
+  "name": "DVA UXP Starter",
+  "description": "DVA UXP Starter",
+  "main": "index.html",
+  "requiredPermissions": {
+    "localFileSystem": "request",
+    "network":{
+      "domains":"all"
+    }
+  },
+  "host": [
+    {
+      "app": "AI",
+      "minVersion": "26.6.0",
+      "dependencies": {
+        "dvascripting": "",
+        "dvauxpui": ""
+      }
+    },
+    {
+      "app": "audition",
+      "minVersion": "22.5.0",
+      "dependencies": {
+        "dvascripting": "",
+        "dvauxpui": ""
+      }
+    },
+    {
+      "app": "premierepro",
+      "minVersion": "22.5.0",
+      "dependencies": {
+        "dvascripting": "",
+        "dvauxpui": ""
+      }
+    },
+    {
+      "app": "aftereffects",
+      "minVersion": "22.5.0",
+      "dependencies": {
+        "dvascripting": "",
+        "dvauxpui": ""
+      }
+    },
+    {
+      "app": "ID",
+      "minVersion": "17.4.0",
+      "dependencies": {
+        "dvascripting": "",
+        "dvauxpui": ""
+      }
+    },
+    {
+      "app": "indesign",
+      "minVersion": "17.4.0",
+      "dependencies": {
+        "dvascripting": "",
+        "dvauxpui": ""
+      }
+    },
+    {
+      "app": "exotest",
+      "minVersion": "1.0.0",
+      "dependencies": {
+        "dvascripting": "",
+        "dvauxpui": ""
+      }
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#000000",
+  "background_color": "#ffffff",
+  "entrypoints": [
+    {
+      "type": "panel",
+      "label": "Brandify",
+      "id": "mainPanel",
+
+      "title": {
+        "default": "Brandify"
+      },
+      "tooltip": {
+        "default": "Brandify"
+      }
+    },
+    {
+      "type": "panel",
+      "label": "UXP Starter 2",
+      "id": "otherEntrypoint"
+    }
+  ]
+}
